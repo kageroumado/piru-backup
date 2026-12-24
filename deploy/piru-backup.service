@@ -1,0 +1,42 @@
+# systemd unit for piru-backup (systemd 247 or later). Install it as
+# /etc/systemd/system/piru-backup.service and the binary as /usr/local/bin/piru-backup.
+[Unit]
+Description=piru-backup: Piru's encrypted backups
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# A fixed user, so `sudo -u piru-backup piru-backup user add NAME` writes files the service reads.
+User=piru-backup
+StateDirectory=piru-backup
+StateDirectoryMode=0700
+Environment=PIRU_BACKUP_DATA=/var/lib/piru-backup
+ExecStart=/usr/local/bin/piru-backup serve
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

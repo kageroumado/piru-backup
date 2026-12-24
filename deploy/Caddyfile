@@ -1,0 +1,5 @@
+# TLS in front of piru-backup. Put your host name in place of backup.example.org; Caddy gets and
+# renews the certificate.
+backup.example.org {
+	reverse_proxy 127.0.0.1:8788
+}
